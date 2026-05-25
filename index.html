@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte & Sustentável</title>
+    <style>
+        /* RESET E CONFIGURAÇÕES CORES DA NATUREZA */
+        :root {
+            --verde-escuro: #2C3E2B;
+            --verde-folha: #4A6B52;
+            --terra: #8C6239;
+            --areia: #F4F1EA;
+            --palha: #E6DFD3;
+            --texto-escuro: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--areia);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVEGAÇÃO */
+        header {
+            background-color: var(--verde-escuro);
+            color: var(--areia);
+            padding: 20px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--terra);
+        }
+
+        nav a {
+            color: var(--areia);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--palha);
+        }
+
+        /* HERO SECTION (ESTILO STUD COD) */
+        .hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+            background: linear-gradient(rgba(44, 62, 43, 0.75), rgba(44, 62, 43, 0.75)), 
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070') no-repeat center center/cover;
+            color: var(--areia);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* SEÇÃO DOS BOTÕES DE SELEÇÃO (INTERATIVOS) */
+        .menu-interativo {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px 20px;
+            background-color: var(--palha);
+            flex-wrap: wrap;
+        }
+
+        .btn-aba {
+            background-color: var(--verde-escuro);
+            color: var(--areia);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-aba:hover {
+            background-color: var(--verde-folha);
+        }
+
+        /* Estado ativo do botão clicado */
+        .btn-aba.ativo {
+            background-color: var(--terra);
+            transform: scale(1.05);
+        }
+
+        /* SEÇÕES DE CONTEÚDO (OCULTAS POR PADRÃO) */
+        .conteudo-secao {
+            display: none; /* Esconde o conteúdo */
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 60px 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Classe que o JavaScript vai aplicar para mostrar */
+        .conteudo-secao.visivel {
+            display: block;
+            opacity: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--verde-escuro);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--terra);
+            margin: 15px auto 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card {
+            background-color: var(--palha);
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 5px solid var(--verde-folha);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: var(--verde-escuro);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card ul {
+            list-style-type: none;
+        }
+
+        .card ul li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .card ul li::before {
+            content: "•";
+            color: var(--terra);
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* SEÇÃO DIVIDIDA */
+        .split-section {
+            background-color: var(--palha);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .split-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=2070') no-repeat center center/cover;
+        }
+
+        .split-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+        }
+
+        .split-text h2 {
+            font-size: 2.3rem;
+            color: var(--verde-escuro);
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--verde-escuro);
+            color: var(--palha);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.3rem; }
+            .menu-interativo { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">AGRO <span>FORTE</span></div>
+        <nav>
+            <a href="#" onclick="abrirSecao('como-melhorar')">Como Melhorar</a>
+            <a href="#" onclick="abrirSecao('terreno')">Terreno</a>
+            <a href="#" onclick="abrirSecao('sustentabilidade')">Sustentabilidade</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>AGRO FORTE & SUSTENTÁVEL</h1>
+            <p>O equilíbrio perfeito entre a máxima produtividade e a preservação do meio ambiente. Clique abaixo para explorar nossas soluções.</p>
+        </div>
+    </section>
+
+    <!-- MENU INTERATIVO (OS ÍCONES/BOTÕES PARA CLICAR) -->
+    <div class="menu-interativo">
+        <button class="btn-aba" id="btn-como-melhorar" onclick="abrirSecao('como-melhorar')">🌱 Como Melhorar</button>
+        <button class="btn-aba" id="btn-terreno" onclick="abrirSecao('terreno')">📐 Terreno</button>
+        <button class="btn-aba" id="btn-sustentabilidade" onclick="abrirSecao('sustentabilidade')">🔄 Sustentabilidade</button>
+    </div>
+
+    <!-- 1. SEÇÃO: COMO MELHORAR -->
+    <section id="como-melhorar" class="conteudo-secao">
+        <h2 class="section-title">Como Plantar e Melhorar a Terra</h2>
+        <div class="grid-3">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=1974" alt="Solo fértil">
+                <h3>Nutrição do Solo</h3>
+                <ul>
+                    <li><strong>Adubação Orgânica:</strong> Utilize compostagem e esterco curtido para alimentar a microbiota.</li>
+                    <li><strong>Análise de Solo:</strong> Faça testes regulares de pH para corrigir a acidez com precisão.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=2070" alt="Plantio inteligente">
+                <h3>Plantio Inteligente</h3>
+                <ul>
+                    <li><strong>Plantio Direto:</strong> Plante sobre a palhada anterior para proteger contra a erosão.</li>
+                    <li><strong>Consorciação:</strong> Cultive plantas companheiras juntas para afastar pragas.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SEÇÃO: TERRENO -->
+    <section id="terreno" class="conteudo-secao">
+        <h2 class="section-title">Ajuste e Topografia do Terreno</h2>
+        <div class="split-section">
+            <div class="split-image"></div>
+            <div class="split-text">
+                <h2>O Ajuste Perfeito</h2>
+                <p>Preparar o terreno vai muito além de arar a terra. Para alcançar o <strong>Agro Forte</strong>, precisamos dominar a topografia:</p>
+                <p><strong>Curvas de Nível:</strong> Em terrenos inclinados, plante seguindo as linhas de nível para evitar que a enxurrada leve os nutrientes embora.</p>
+                <p><strong>Sistemas de Drenagem:</strong> Evite o encharcamento das raízes criando canais inteligentes de escoamento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SEÇÃO: SUSTENTABILIDADE -->
+    <section id="sustentabilidade" class="conteudo-secao">
+        <h2 class="section-title">Equilíbrio Sustentável</h2>
+        <div class="grid-3">
+            <div class="card" style="border-top-color: var(--terra);">
+                <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?q=80&w=2070" alt="Biodiversidade">
+                <h3>Rotação de Culturas</h3>
+                <p>Alterne espécies (como leguminosas e gramíneas) no mesmo terreno. Isso quebra o ciclo de pragas e evita o esgotamento mineral da terra, garantindo que o solo permaneça forte por gerações.</p>
+            </div>
+            <div class="card" style="border-top-color: var(--terra);">
+                <img src="https://images.unsplash.com/photo-1463121859909-013e6ca5d91e?q=80&w=2070" alt="Água preservada">
+                <h3>Preservação Hídrica</h3>
+                <p>Ajustando o relevo e usando cobertura morta, a umidade fica retida no solo por muito mais tempo. Menos gasto com irrigação e proteção total dos lençóis freáticos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Agro Forte Sustentável. O Futuro da Agricultura está no Equilíbrio.</p>
+    </footer>
+
+    <!-- SCRIPT INTERATIVO (JAVASCRIPT) -->
+    <script>
+        function abrirSecao(idSecao) {
+            // 1. Esconder todas as seções de conteúdo
+            const secoes = document.querySelectorAll('.conteudo-secao');
+            secoes.forEach(secao => {
+                secao.classList.remove('visivel');
+            });
+
+            // 2. Remover a classe 'ativo' de todos os botões
+            const botoes = document.querySelectorAll('.btn-aba');
+            botoes.forEach(botao => {
+                botao.classList.remove('ativo');
+            });
+
+            // 3. Mostrar apenas a seção que foi clicada
+            const secaoAlvo = document.getElementById(idSecao);
+            if(secaoAlvo) {
+                secaoAlvo.classList.add('visivel');
+                // Rola a tela suavemente até o conteúdo aparecer
+                secaoAlvo.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // 4. Destacar o botão que foi clicado
+            const botaoAtivo = document.getElementById('btn-' + idSecao);
+            if(botaoAtivo) {
+                botaoAtivo.classList.add('ativo');
+            }
+        }
+    </script>
+
+</body>
+</html>
